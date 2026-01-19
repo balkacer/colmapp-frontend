@@ -1,0 +1,84 @@
+@import '../../index.css';
+
+:root {
+  --ui-border: #e5e7eb;
+  --ui-bg: #ffffff;
+  --ui-text: #111827;
+  --ui-primary: #111827;
+  --ui-danger: #dc2626;
+  --ui-radius: 8px;
+}
+
+.ui-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
+  font-size: 16px;
+  outline: none;
+}
+
+.ui-input:focus {
+  border-color: var(--ui-primary);
+}
+
+.ui-button {
+  border-radius: var(--ui-radius);
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 900;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-button-default {
+  background: var(--ui-primary);
+  color: white;
+}
+
+.ui-button-destructive {
+  background: var(--ui-danger);
+  color: white;
+}
+
+.ui-button-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.ui-button-secondary {
+  background: var(--color-background);
+  color: var(--ui-text);
+}
+
+.ui-button-primary:hover {
+  background: darken(var(--color-primary), 10%);
+}
+
+.ui-button-secondary:hover {
+  background: darken(var(--color-background), 10%);
+}
+
+.ui-button-ghost {
+  background: transparent;
+  color: var(--ui-text);
+}
+
+.ui-card {
+  background: var(--color-background);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+}
+
+.ui-card-content {
+  padding: 16px;
+}
