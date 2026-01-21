@@ -41,6 +41,14 @@ export const AuthProvider = ({
     }
   }, [token]);
 
+  useEffect(() => {
+    if (business?.name) {
+      document.title = `ColmApp - ${business.name}`;
+    } else {
+      document.title = 'ColmApp';
+    }
+  }, [business]);
+
   const login = ({
     token,
     user,
