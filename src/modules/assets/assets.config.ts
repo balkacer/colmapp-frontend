@@ -19,6 +19,22 @@ const icons: Record<`icons.${string}`, AssetSource> = {
     type: 'local',
     value: '/assets/icons/x.svg',
   },
+  'icons.sale': {
+    type: 'local',
+    value: '/assets/icons/sale.svg',
+  },
+  'icons.products': {
+    type: 'local',
+    value: '/assets/icons/products.svg',
+  },
+  'icons.reports': {
+    type: 'local',
+    value: '/assets/icons/reports.svg',
+  },
+  'icons.settings': {
+    type: 'local',
+    value: '/assets/icons/settings.svg',
+  },
 };
 
 export const ASSETS: Record<string, AssetSource> = {
