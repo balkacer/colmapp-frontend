@@ -24,7 +24,7 @@ export default Header;
 
 const styles: Record<string, React.CSSProperties> = {
     header: {
-        height: 56,
+        height: 80,
         padding: '0 24px',
         background: '#0f172a',
         color: '#fff',

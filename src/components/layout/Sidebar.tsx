@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getAsset } from '../../modules/assets/asset.service';
 import { useAuth } from '../../modules/auth/context';
+import { Button } from '../ui/button';
 
 interface SidebarProps {
   collapsed: boolean;
@@ -38,12 +39,12 @@ const menuItems = [
 const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { logout } = useAuth();
+  const { logout, business } = useAuth();
 
   return (
     <aside
       style={{
-        width: collapsed ? 64 : 220,
+        width: collapsed ? 80 : 250,
         transition: 'width 0.2s ease',
         background: '#111827',
         color: '#fff',
@@ -55,7 +56,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
       {/* Header */}
       <div
         style={{
-          height: 56,
+          height: 80,
           display: 'flex',
           alignItems: 'center',
           padding: '0 12px',
@@ -63,34 +64,29 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
           borderBottom: '1px solid #1f2937',
         }}
       >
-        <button
+        <Button
           onClick={onToggle}
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: 8,
-            border: 'none',
-            background: '#1f2937',
-            color: '#fff',
-            cursor: 'pointer',
-            fontSize: 18,
-          }}
+          variant='ghost'
+          style={{ fontSize: 24, color: '#ffffffff' }}
           title="Expandir / Contraer menú"
         >
           ☰
-        </button>
+        </Button>
 
         {!collapsed && (
-          <img
-            src={getAsset('app.logo')}
-            alt="ColmApp"
-            style={{ height: 28 }}
-          />
+          <Button variant='ghost' style={{ display: 'flex', gap: 12, fontSize: 20, fontWeight: 'bold', color: '#ffffffff', flex: 1, justifyContent: 'flex-start' }} onClick={() => navigate('/')}>
+            <img
+              src={getAsset('app.logo')}
+              alt="ColmApp"
+              style={{ height: 28 }}
+            />
+            <span>{business?.name ?? 'ColmApp'}</span>
+          </Button>
         )}
       </div>
 
       {/* Menu */}
-      <nav style={{ flex: 1, padding: 8 }}>
+      <nav style={{ flex: 1, padding: 10 }}>
         {menuItems.map((item) => {
           const active = location.pathname.startsWith(item.path);
 
@@ -112,7 +108,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
               <img
                 src={getAsset(item.icon)}
                 alt={item.label}
-                style={{ width: 20, height: 20 }}
+                style={{ width: 32, height: 32 }}
               />
 
               {!collapsed && (
@@ -130,20 +126,14 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
           borderTop: '1px solid #1f2937',
         }}
       >
-        <div
+        <Button
           onClick={() => logout()}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            cursor: 'pointer',
-            padding: '8px 12px',
-            borderRadius: 8,
-          }}
+          variant='ghost'
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, color: '#ff4d4f' }}
         >
-          <span style={{ fontSize: 18 }}>⏻</span>
+          <span style={{ fontSize: 24 }}>⏻</span>
           {!collapsed && <span>Salir</span>}
-        </div>
+        </Button>
       </div>
     </aside>
   );
