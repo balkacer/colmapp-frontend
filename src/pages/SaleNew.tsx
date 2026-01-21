@@ -358,15 +358,16 @@ export default function SaleNewPage() {
             </div>
 
             <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-              <Button disabled={!orderItems.length}>
-                Pagar
-              </Button>
               <Button
-                variant="destructive"
+                variant='default'
                 disabled={!orderItems.length}
                 onClick={cancelOrder}
+                style={{ paddingLeft: 30, paddingRight: 30 }}
               >
                 Cancelar
+              </Button>
+              <Button style={{ flex: 1 }} disabled={!orderItems.length} variant="primary">
+                Procesar Venta
               </Button>
             </div>
           </CardContent>
