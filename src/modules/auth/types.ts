@@ -2,7 +2,7 @@ export type User = {
   id: string;
   name: string;
   email: string;
-  role: 'OWNER' | 'CASHIER';
+  role: 'OWNER' | 'CASHIER' | 'ADMIN';
 };
 
 export type Business = {

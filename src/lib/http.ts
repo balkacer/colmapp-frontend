@@ -6,11 +6,13 @@ export const http = axios.create({
 });
 
 http.interceptors.request.use((config) => {
+  if (!config.headers?.Authorization) {
     const token = authStorage.get();
     if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+      config.headers.Authorization = `Bearer ${token}`;
     }
-    return config;
+  }
+  return config;
 });
 
 export const fiscalHttp = axios.create({

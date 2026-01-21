@@ -1,8 +1,10 @@
-// src/pages/Login.tsx
 import { useState } from 'react';
 import { useLogin } from '../modules/auth/hooks';
 import { useAuth } from '../modules/auth/context';
 import { useNavigate } from 'react-router-dom';
+import { Input } from '../components/ui/input';
+import { Button } from '../components/ui/button';
+import { Card, CardContent } from '../components/ui/card';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -32,37 +34,36 @@ const Login = () => {
 
   return (
     <div style={styles.container}>
-      <form style={styles.card} onSubmit={handleSubmit}>
-        <h1 style={styles.title}>ColmApp</h1>
-        <p style={styles.subtitle}>Frekao 🍦</p>
+      <form onSubmit={handleSubmit}>
+        <Card>
+          <CardContent style={styles.card}>
+            <h1 style={styles.title}>ColmApp</h1>
+            <Input
+              type="email"
+              placeholder="Correo"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
 
-        <input
-          type="email"
-          placeholder="Correo"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          style={styles.input}
-        />
+            <Input
+              type="password"
+              placeholder="Contraseña"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
 
-        <input
-          type="password"
-          placeholder="Contraseña"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          style={styles.input}
-        />
+            {error && <p style={styles.error}>{error}</p>}
 
-        {error && <p style={styles.error}>{error}</p>}
-
-        <button
-          type="submit"
-          disabled={loginMutation.isPending}
-          style={styles.button}
-        >
-          {loginMutation.isPending ? 'Ingresando…' : 'Entrar'}
-        </button>
+            <Button
+              type="submit"
+              disabled={loginMutation.isPending}
+            >
+              {loginMutation.isPending ? 'Ingresando…' : 'Entrar'}
+            </Button>
+          </CardContent>
+        </Card>
       </form>
     </div>
   );
@@ -78,12 +79,6 @@ const styles: Record<string, React.CSSProperties> = {
   },
   card: {
     width: 320,
-    padding: 24,
-    background: '#fff',
-    borderRadius: 8,
-    boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
-    display: 'flex',
-    flexDirection: 'column',
     gap: 12,
   },
   title: {
